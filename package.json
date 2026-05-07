@@ -1,0 +1,12 @@
+{
+  "name": "three-axis-rag-governance-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A polished academic web app for evaluating RAG governance readiness for Indigenous Traditional Knowledge contexts.",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node scripts/test.js",
+    "start": "node scripts/serve.js"
+  },
+  "devDependencies": {}
+}

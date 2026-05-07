@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Three-Axis RAG Governance Lab for Indigenous Traditional Knowledge"
+    />
+    <title>Three-Axis RAG Governance Lab for Indigenous Traditional Knowledge</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar" aria-label="Application header">
+        <div>
+          <p class="eyebrow">Academic Decision Lab</p>
+          <h1>Three-Axis RAG Governance Lab for Indigenous Traditional Knowledge</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="resetButton" type="button" title="Reset scenario" aria-label="Reset scenario">
+            <span aria-hidden="true">R</span>
+          </button>
+          <button class="primary-button" id="exportButton" type="button">Export Brief</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="control-panel" aria-label="Scenario controls">
+          <section class="panel-section">
+            <div class="section-heading">
+              <p class="eyebrow">Scenario</p>
+              <h2>Case Design</h2>
+            </div>
+            <label class="field-label" for="scenarioSelect">Governance context</label>
+            <select id="scenarioSelect" class="select-control">
+              <option value="archive">Digitized cultural archive</option>
+              <option value="botany">Ethnobotanical research corpus</option>
+              <option value="education">Language revitalization tutor</option>
+              <option value="policy">Public agency policy assistant</option>
+            </select>
+            <label class="field-label" for="deploymentSelect">Deployment setting</label>
+            <select id="deploymentSelect" class="select-control">
+              <option value="restricted">Restricted research environment / 受限研究環境</option>
+              <option value="classroom">Classroom-only demonstration / 僅限課堂展示</option>
+              <option value="communityArchive">Community-only archive / 僅限社群檔案庫</option>
+              <option value="controlledPortal">Controlled public portal / 受控公開入口</option>
+              <option value="governmentPilot">Government pilot deployment / 政府試辦部署</option>
+              <option value="publicWeb">Public web deployment / 公開網路部署</option>
+            </select>
+            <div class="deployment-info" id="deploymentInfo" aria-live="polite">
+              <div>
+                <p class="deployment-title" id="deploymentTitle">Restricted research environment</p>
+                <p id="deploymentMeaning">Controlled academic or classroom testing only.</p>
+              </div>
+              <span class="exposure-badge low" id="exposureBadge">Low exposure</span>
+            </div>
+            <div class="toggle-row">
+              <input id="sacredToggle" type="checkbox" />
+              <label for="sacredToggle">Potentially sacred or sensitive materials</label>
+            </div>
+            <div class="toggle-row">
+              <input id="protocolToggle" type="checkbox" checked />
+              <label for="protocolToggle">Community protocol cited in retrieval policy</label>
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-heading">
+              <p class="eyebrow">Axis Controls</p>
+              <h2>Governance Weights</h2>
+            </div>
+            <div id="axisControls" class="axis-controls"></div>
+          </section>
+        </aside>
+
+        <section class="lab-stage" aria-label="Governance lab output">
+          <div class="summary-strip" aria-label="Summary metrics">
+            <article class="metric-card">
+              <span class="metric-label">Readiness</span>
+              <strong id="readinessScore">0</strong>
+              <span id="readinessLabel" class="metric-note">Calculating</span>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Risk Band</span>
+              <strong id="riskBand">Review</strong>
+              <span id="riskNote" class="metric-note">Governance signal</span>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Required Reviews</span>
+              <strong id="reviewCount">0</strong>
+              <span class="metric-note">Before deployment</span>
+            </article>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Lab views">
+            <button class="tab-button active" type="button" data-tab="matrix" role="tab" aria-selected="true">Matrix</button>
+            <button class="tab-button" type="button" data-tab="protocols" role="tab" aria-selected="false">Protocols</button>
+            <button class="tab-button" type="button" data-tab="brief" role="tab" aria-selected="false">Brief</button>
+          </div>
+
+          <section id="matrix" class="tab-panel active" role="tabpanel">
+            <div class="visual-grid">
+              <div class="chart-panel">
+                <div class="chart-header">
+                  <div>
+                    <p class="eyebrow">Three-Axis Profile</p>
+                    <h2>Governance Balance</h2>
+                  </div>
+                </div>
+                <canvas id="radarCanvas" width="620" height="520" aria-label="Radar chart of governance axes"></canvas>
+              </div>
+              <div class="axis-list" id="axisList"></div>
+            </div>
+            <section class="comparison-panel" aria-labelledby="deploymentComparisonTitle">
+              <div class="comparison-heading">
+                <div>
+                  <p class="eyebrow">Deployment Analysis</p>
+                  <h2 id="deploymentComparisonTitle">Deployment Comparison / 部署情境比較</h2>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="comparison-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Deployment</th>
+                      <th scope="col">Exposure</th>
+                      <th scope="col">Readiness</th>
+                      <th scope="col">Risk Band</th>
+                      <th scope="col">Reviews</th>
+                      <th scope="col">Explanation</th>
+                    </tr>
+                  </thead>
+                  <tbody id="deploymentComparisonBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+
+          <section id="protocols" class="tab-panel" role="tabpanel">
+            <div class="protocol-grid" id="protocolGrid"></div>
+          </section>
+
+          <section id="brief" class="tab-panel" role="tabpanel">
+            <div class="brief-layout">
+              <article class="brief-card">
+                <p class="eyebrow">Generated Governance Brief</p>
+                <h2 id="briefTitle">Scenario brief</h2>
+                <div id="briefText" class="brief-text"></div>
+              </article>
+              <article class="brief-card compact">
+                <p class="eyebrow">Decision Gate</p>
+                <h2 id="decisionTitle">Pending</h2>
+                <p id="decisionText"></p>
+              </article>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="src/app.js" type="module"></script>
+  </body>
+</html>
